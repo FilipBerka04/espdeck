@@ -39,7 +39,7 @@ void EspDeck::update(){
   }
 }
 
-void EspDeck::setButtonAction(uint8_t i, uint8_t n, uint8_t *ks){
+void EspDeck::setButtonAction(uint8_t i, uint8_t n, const uint8_t *ks){
   buttons[i]->setKeys(n, ks);
 }
 
@@ -79,7 +79,7 @@ void Button::action() const{
 
 }
 
-void Button::setKeys(uint8_t n, uint8_t *ks){
+void Button::setKeys(uint8_t n, const uint8_t *ks){
   keysNumber = n;
   if(keys != nullptr)
     delete keys;

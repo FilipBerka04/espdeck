@@ -1,10 +1,16 @@
-#include <stdint.h>
 #include "USBHIDKeyboard.h"
 #include "USB.h"
 #include "Arduino.h"
 
+#define MAX_COMBO_SIZE 6
 
 class Button;
+
+
+typedef struct{
+  uint8_t size;
+  uint8_t keys[MAX_COMBO_SIZE];
+}keyCombo_t;
 
 
 class EspDeck{
@@ -20,7 +26,7 @@ class EspDeck{
 public:
   EspDeck(uint8_t n, const uint8_t* pins);
   void update();
-  void setButtonAction(uint8_t i, uint8_t n, uint8_t* ks);
+  void setButtonAction(uint8_t i, uint8_t n, const uint8_t* ks);
 };
 
 
@@ -38,5 +44,5 @@ public:
   bool gotPressed() const;
   bool gotReleased() const;
   void action() const;
-  void setKeys(uint8_t n, uint8_t* ks);
+  void setKeys(uint8_t n, const uint8_t* ks);
 };
